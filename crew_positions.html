@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crew Position Lookup</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background-color: #f0f8ff;
+    }
+    h1 {
+        color: #007acc;
+    }
+    select, .info {
+        margin-top: 20px;
+        font-size: 16px;
+        padding: 8px;
+    }
+    .info {
+        font-weight: bold;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+<h1>Crew Position Lookup</h1>
+
+<label for="positionSelect">Select Position:</label>
+<select id="positionSelect">
+    <option value="">-- Choose a Position --</option>
+</select>
+
+<div class="info" id="departmentInfo"></div>
+<div class="info" id="groupInfo"></div>
+
+<script>
+const positions = [
+    // TROPICAL
+    { position: "People Director", department: "BUSINESS SUPPORT", group: "TROPICAL" },
+    { position: "Chief Financial Accountant", department: "BUSINESS SUPPORT", group: "TROPICAL" },
+    { position: "Training & Development Manager", department: "BUSINESS SUPPORT", group: "TROPICAL" },
+    { position: "1st Officer", department: "DECK", group: "TROPICAL" },
+    { position: "Captain", department: "DECK", group: "TROPICAL" },
+    { position: "Deputy Captain", department: "DECK", group: "TROPICAL" },
+    { position: "Environmental Officer", department: "DECK", group: "TROPICAL" },
+    { position: "Safety Officer", department: "DECK", group: "TROPICAL" },
+    { position: "Security Officer", department: "DECK", group: "TROPICAL" },
+    { position: "1st Electrical Engineer", department: "ENGINE / TECH", group: "TROPICAL" },
+    { position: "1st Engineer", department: "ENGINE / TECH", group: "TROPICAL" },
+    { position: "Chief Electrical Engineer", department: "ENGINE / TECH", group: "TROPICAL" },
+    { position: "Chief Engineer", department: "ENGINE / TECH", group: "TROPICAL" },
+    { position: "Deputy Chief Engineer", department: "ENGINE / TECH", group: "TROPICAL" },
+    { position: "Hotel Service Engineer", department: "ENGINE / TECH", group: "TROPICAL" },
+    { position: "HVAC Engineer", department: "ENGINE / TECH", group: "TROPICAL" },
+    { position: "IT/Systems Manager", department: "ENGINE / TECH", group: "TROPICAL" },
+    { position: "IT/Systems Specialist", department: "ENGINE / TECH", group: "TROPICAL" },
+
+    // SEASPRAY
+    { position: "Financial Accountant", department: "BUSINESS SUPPORT", group: "SEASPRAY" },
+    { position: "Revenue Accountant", department: "BUSINESS SUPPORT", group: "SEASPRAY" },
+    { position: "2nd Officer", department: "DECK", group: "SEASPRAY" },
+    { position: "3rd Officer", department: "DECK", group: "SEASPRAY" },
+    { position: "Bosun", department: "DECK", group: "SEASPRAY" },
+    { position: "Deck Admin Assistant", department: "DECK", group: "SEASPRAY" },
+    { position: "Deputy Security Officer", department: "DECK", group: "SEASPRAY" },
+    { position: "1st Plumber", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "2nd Electrical Engineer", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "2nd Engineer", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "3rd Electrical Engineer", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "3rd Engineer", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "Carpenter Supervisor", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "Engine Foreman", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "Guarantee Process Administrator", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "IT Tech Analyst", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "Senior HVAC Technician", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "Senior Technical Storekeeper", department: "ENGINE / TECH", group: "SEASPRAY" },
+    { position: "Technical Admin", department: "ENGINE / TECH", group: "SEASPRAY" },
+
+    // SUNSHINE
+    { position: "Assistant Bosun", department: "DECK", group: "SUNSHINE" },
+    { position: "Deck Admin Assistant", department: "DECK", group: "SUNSHINE" },
+    { position: "Deck Crew Supervisor", department: "DECK", group: "SUNSHINE" },
+    { position: "Senior Security Supervisor", department: "DECK", group: "SUNSHINE" },
+    { position: "IT/Systems Analyst", department: "ENGINE / TECH", group: "SUNSHINE" },
+    { position: "Waste Recycling Technician", department: "ENGINE / TECH", group: "SUNSHINE" },
+    { position: "Assistant Restaurant Manager", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Bar Supervisor", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Barber", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Beverage Admin Assistant", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Butcher", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Cashier", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Casino Supervisor", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Culinary Administrator", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Dealer", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Facialist", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Fitness Instructor", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Food & Beverage Storekeeper", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Hair Stylist", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Hair / Make-up / Lashes", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Head Baker", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Horticulturist", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Hotel Administrator", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Hotel Storekeeper", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Housekeeping Administrative Assistant", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Junior Sous Chef", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Laundry Assistant Manager", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Linen Storekeeper", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Massage Therapist", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Mixologist", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Nail Technician", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Pastry Sous Chef", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Payroll Analyst", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Pool Service Supervisor", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Quick Service Supervisor", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Reservation Supervisor", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Retail Crew", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Sanitation Supervisor", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Senior Barista", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Senior Bartender", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Shore Things Staff", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Slot Attendant", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Slot Technician", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Sommelier", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Sous Chef", department: "HOTEL", group: "SUNSHINE" },
+    { position: "Uniform Attendant", department: "HOTEL", group: "SUNSHINE" }
+];
+
+// Populate dropdown
+const select = document.getElementById('positionSelect');
+positions.forEach(pos => {
+    const option = document.createElement('option');
+    option.value = pos.position;
+    option.textContent = pos.position;
+    select.appendChild(option);
+});
+
+// Display department and group on selection
+select.addEventListener('change', function() {
+    const selected = positions.find(p => p.position === this.value);
+    document.getElementById('departmentInfo').textContent = selected ? `Department: ${selected.department}` : '';
+    document.getElementById('groupInfo').textContent = selected ? `Group: ${selected.group}` : '';
+});
+</script>
+
+</body>
+</html>
